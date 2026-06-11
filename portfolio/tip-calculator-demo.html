@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tip Calculator Live Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #020817;
+      --bg-panel: rgba(15, 23, 42, 0.88);
+      --panel-border: rgba(14, 165, 233, 0.18);
+      --accent: #06b6d4;
+      --accent-strong: #0ea5e9;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --shadow: 0 25px 60px rgba(2, 6, 23, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(14, 165, 233, 0.14), transparent 30%),
+        linear-gradient(160deg, #020817 0%, #071126 35%, #020817 100%);
+    }
+
+    .demo-shell {
+      width: min(980px, 100%);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(5px);
+      padding: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #67e8f9;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1;
+    }
+
+    .subtitle {
+      margin: 12px 0 0;
+      color: var(--muted);
+      max-width: 52ch;
+      line-height: 1.5;
+    }
+
+    .form-grid {
+      margin-top: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: #020817;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus {
+      outline: 2px solid rgba(14, 165, 233, 0.55);
+      border-color: transparent;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .primary-btn, .secondary-btn {
+      border-radius: 999px;
+      padding: 11px 16px;
+      border: none;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+      color: #02111f;
+      box-shadow: 0 12px 25px rgba(14, 165, 233, 0.28);
+    }
+
+    .secondary-btn {
+      background: rgba(51, 65, 85, 0.85);
+      color: var(--text);
+    }
+
+    .primary-btn:hover, .secondary-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .summary-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-header h2 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    .summary-header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: rgba(8, 47, 73, 0.88);
+      border: 1px solid rgba(14, 165, 233, 0.16);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      color: #bae6fd;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin: 0;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-top: 10px;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-caption {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .tips-list {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(14, 116, 144, 0.18);
+      border: 1px solid rgba(14, 165, 233, 0.16);
+      color: var(--muted);
+    }
+
+    .tips-list h3 {
+      margin: 0 0 10px;
+      color: #f8fafc;
+      font-size: 1rem;
+    }
+
+    .tips-list ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .tips-list li + li {
+      margin-top: 6px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      margin-top: 18px;
+      color: #67e8f9;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      .demo-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-shell">
+    <section class="card">
+      <p class="eyebrow">Interactive demo</p>
+      <h1>Tip Calculator</h1>
+      <p class="subtitle">Estimate the perfect tip, split the bill fairly, and see the exact totals before you pay.</p>
+
+      <form id="tipForm" class="form-grid">
+        <div class="field-group">
+          <label for="billAmount">Bill amount</label>
+          <input type="number" id="billAmount" min="0" step="0.01" value="84.50" aria-label="Bill amount">
+        </div>
+
+        <div class="field-group">
+          <label for="tipPercentage">Tip percentage</label>
+          <select id="tipPercentage" aria-label="Tip percentage">
+            <option value="10">10%</option>
+            <option value="15" selected>15%</option>
+            <option value="18">18%</option>
+            <option value="20">20%</option>
+            <option value="25">25%</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="splitCount">Split among</label>
+          <input type="number" id="splitCount" min="1" step="1" value="2" aria-label="Split count">
+        </div>
+
+        <div class="button-row">
+          <button type="button" class="primary-btn" id="resetBtn">Reset</button>
+          <a class="secondary-btn" href="index.html#projects">Back to portfolio</a>
+        </div>
+      </form>
+    </section>
+
+    <aside class="card">
+      <div class="summary-header">
+        <div>
+          <h2>Result summary</h2>
+          <p>Calculated in real time</p>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="stat-box">
+          <p class="stat-label">Tip amount</p>
+          <div class="stat-value" id="tipAmount">$0.00</div>
+          <p class="stat-caption">Based on selected tip percentage.</p>
+        </div>
+
+        <div class="stat-box">
+          <p class="stat-label">Total bill</p>
+          <div class="stat-value" id="totalAmount">$0.00</div>
+          <p class="stat-caption">Includes tip and original bill.</p>
+        </div>
+
+        <div class="stat-box">
+          <p class="stat-label">Per person</p>
+          <div class="stat-value" id="perPerson">$0.00</div>
+          <p class="stat-caption">Shared across the selected group.</p>
+        </div>
+
+        <div class="stat-box">
+          <p class="stat-label">Each share</p>
+          <div class="stat-value" id="splitAmount">$0.00</div>
+          <p class="stat-caption">Bill portion per person before tip.</p>
+        </div>
+      </div>
+
+      <div class="tips-list">
+        <h3>Quick tips</h3>
+        <ul>
+          <li>Increase the tip percentage for nicer service.</li>
+          <li>Split more evenly for group dining or shared travel costs.</li>
+          <li>Use the reset button to compare different scenarios.</li>
+        </ul>
+      </div>
+
+      <a class="back-link" href="index.html#projects">← Return to portfolio projects</a>
+    </aside>
+  </div>
+
+  <script>
+    const form = document.getElementById('tipForm');
+    const billInput = document.getElementById('billAmount');
+    const tipInput = document.getElementById('tipPercentage');
+    const splitInput = document.getElementById('splitCount');
+    const tipAmountEl = document.getElementById('tipAmount');
+    const totalAmountEl = document.getElementById('totalAmount');
+    const perPersonEl = document.getElementById('perPerson');
+    const splitAmountEl = document.getElementById('splitAmount');
+
+    const currency = new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD'
+    });
+
+    function updateResults() {
+      const bill = Number(billInput.value) || 0;
+      const tipPercentage = Number(tipInput.value) || 0;
+      const split = Math.max(1, Number(splitInput.value) || 1);
+
+      const tipAmount = bill * (tipPercentage / 100);
+      const total = bill + tipAmount;
+      const perPerson = total / split;
+      const billPerPerson = bill / split;
+
+      tipAmountEl.textContent = currency.format(tipAmount);
+      totalAmountEl.textContent = currency.format(total);
+      perPersonEl.textContent = currency.format(perPerson);
+      splitAmountEl.textContent = currency.format(billPerPerson);
+    }
+
+    [billInput, tipInput, splitInput].forEach((element) => {
+      element.addEventListener('input', updateResults);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      billInput.value = '84.50';
+      tipInput.value = '15';
+      splitInput.value = '2';
+      updateResults();
+    });
+
+    updateResults();
+  </script>
+</body>
+</html>

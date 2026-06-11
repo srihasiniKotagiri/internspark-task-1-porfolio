@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Palette Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #010314;
+      --bg-panel: rgba(6, 10, 24, 0.82);
+      --border: rgba(96, 165, 250, 0.2);
+      --accent: #22c55e;
+      --accent-soft: #06b6d4;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, rgba(34, 197, 94, 0.12), transparent 24%),
+        radial-gradient(circle at bottom, rgba(14, 165, 233, 0.16), transparent 30%),
+        linear-gradient(180deg, #010314 0%, #040a1e 100%);
+    }
+
+    .wrapper {
+      width: min(940px, 100%);
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero-card, .palette-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(5px);
+    }
+
+    .hero-card {
+      padding: 26px 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #67e8f9;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      font-size: 0.64rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 5.2vw, 3.2rem);
+    }
+
+    .subtitle {
+      margin: 12px 0 0;
+      color: var(--muted);
+      max-width: 62ch;
+      line-height: 1.5;
+    }
+
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .primary-btn, .secondary-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 11px 16px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+      color: #02111f;
+      box-shadow: 0 12px 25px rgba(34, 197, 94, 0.28);
+    }
+
+    .secondary-btn {
+      background: rgba(51, 65, 85, 0.85);
+      color: var(--text);
+    }
+
+    .primary-btn:hover, .secondary-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .palette-card {
+      padding: 20px;
+    }
+
+    .palette-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .palette-header h2 {
+      margin: 0;
+      font-size: 1.24rem;
+    }
+
+    .palette-header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .swatch {
+      min-height: 96px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: flex-end;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 -26px 30px rgba(0, 0, 0, 0.16);
+      transition: transform 0.2s ease;
+    }
+
+    .swatch:hover {
+      transform: translateY(-3px);
+    }
+
+    .swatch-info {
+      background: rgba(2, 6, 23, 0.72);
+      border-radius: 999px;
+      padding: 6px 8px;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: white;
+      backdrop-filter: blur(2px);
+    }
+
+    .copy-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 5px 8px;
+      font-size: 0.62rem;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.8);
+      color: #020817;
+      font-weight: 800;
+    }
+
+    .palette-footer {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 700px) {
+      .swatches {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <section class="hero-card">
+      <p class="eyebrow">Creative utility</p>
+      <h1>Color Palette Generator</h1>
+      <p class="subtitle">Generate fresh palettes for designs, copy any hex code instantly, and use bold combinations for your next project.</p>
+      <div class="controls">
+        <button class="primary-btn" id="generateBtn">Generate new palette</button>
+        <a class="secondary-btn" href="index.html#projects">Back to portfolio</a>
+      </div>
+    </section>
+
+    <section class="palette-card">
+      <div class="palette-header">
+        <div>
+          <h2>Palette preview</h2>
+          <p>Click a swatch to copy its hex code.</p>
+        </div>
+      </div>
+
+      <div class="swatches" id="swatches"></div>
+
+      <div class="palette-footer">
+        <span>Randomized with each refresh.</span>
+        <span id="copiedMessage">Tap any swatch to copy its color.</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const colors = [];
+    const swatchesContainer = document.getElementById('swatches');
+    const copiedMessage = document.getElementById('copiedMessage');
+    const generateBtn = document.getElementById('generateBtn');
+
+    function randomColor() {
+      return `#${Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0')}`;
+    }
+
+    function createPalette() {
+      const palette = Array.from({ length: 5 }, () => randomColor());
+      swatchesContainer.innerHTML = '';
+
+      palette.forEach((color) => {
+        const swatch = document.createElement('div');
+        swatch.className = 'swatch';
+        swatch.style.background = color;
+
+        const info = document.createElement('div');
+        info.className = 'swatch-info';
+        info.textContent = color;
+
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'copy-btn';
+        copyBtn.textContent = 'Copy';
+
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(color);
+            copiedMessage.textContent = `${color} copied to clipboard!`;
+          } catch (error) {
+            copiedMessage.textContent = 'Clipboard access unavailable.';
+          }
+        });
+
+        info.appendChild(copyBtn);
+        swatch.appendChild(info);
+        swatchesContainer.appendChild(swatch);
+      });
+    }
+
+    generateBtn.addEventListener('click', createPalette);
+    createPalette();
+  </script>
+</body>
+</html>

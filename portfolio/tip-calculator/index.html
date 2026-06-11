@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tip Calculator Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-shell">
+    <div class="demo-card">
+      <div class="demo-header">
+        <p class="eyebrow">Interactive Demo</p>
+        <h1>Tip Calculator</h1>
+        <p class="demo-copy">Split the bill, adjust the tip, and see the final totals instantly.</p>
+      </div>
+
+      <div class="calculator-grid">
+        <section class="input-panel">
+          <label for="billAmount">Bill amount</label>
+          <div class="input-group">
+            <span>$</span>
+            <input type="number" id="billAmount" min="0" step="0.01" value="120" aria-label="Bill amount">
+          </div>
+
+          <label for="tipPercent">Tip percentage</label>
+          <div class="range-group">
+            <input type="range" id="tipPercent" min="0" max="30" step="1" value="15">
+            <span id="tipValue" class="tip-badge">15%</span>
+          </div>
+
+          <label for="splitCount">Split among</label>
+          <div class="split-controls">
+            <button type="button" class="split-btn" data-change="-1">−</button>
+            <input type="number" id="splitCount" min="1" max="20" value="2" aria-label="Split count">
+            <button type="button" class="split-btn" data-change="1">+</button>
+          </div>
+        </section>
+
+        <section class="summary-panel">
+          <div class="summary-row">
+            <span>Tip amount</span>
+            <strong id="tipAmount">$18.00</strong>
+          </div>
+          <div class="summary-row">
+            <span>Total bill</span>
+            <strong id="totalAmount">$138.00</strong>
+          </div>
+          <div class="summary-row">
+            <span>Per person</span>
+            <strong id="perPerson">$69.00</strong>
+          </div>
+          <div class="summary-highlight">
+            <p>Nice split</p>
+            <h2 id="perPersonHighlight">$69.00</h2>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
